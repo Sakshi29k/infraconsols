@@ -26,7 +26,7 @@ public class UserManagementController {
     private final AuthService authService;
 
     @PostMapping("/create-user")
-    @PreAuthorize("hasAnyRole('ADMIN','HR')")
+    @PreAuthorize("hasAnyRole('CEO','HR')")
     @LoggableAction(value = "Create new user", action = AuditAction.USER_CREATED, entityType = "USER")
     public ResponseEntity<ApiResponse<UserResponse>> createUser(@Valid @RequestBody UserRegistrationRequest request) {
         UserResponse createdUser = authService.createUser(request);
@@ -35,7 +35,7 @@ public class UserManagementController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN','HR')")
+    @PreAuthorize("hasAnyRole('CEO','HR')")
     @LoggableAction(value = "Update user details", action = AuditAction.USER_UPDATED, entityType = "USER")
     public ResponseEntity<ApiResponse<UserResponse>> updateUser(
             @PathVariable UUID id,
@@ -45,7 +45,7 @@ public class UserManagementController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN','HR','PROJECT_MANAGER')")
+    @PreAuthorize("hasAnyRole('CEO','HR','PROJECT_MANAGER')")
     @LoggableAction(value = "Retrieve all users", action = AuditAction.GET_ALL_USERS, entityType = "USER")
     public ResponseEntity<ApiResponse<PageResponse<UserResponse>>> getAllUsers(
             @RequestParam(defaultValue = "0") int page,
@@ -67,7 +67,7 @@ public class UserManagementController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('CEO')")
     @LoggableAction(value = "Delete user", action = AuditAction.USER_DELETED, entityType = "USER")
     public ResponseEntity<ApiResponse<Void>> deleteUser(@PathVariable UUID id) {
 
@@ -80,7 +80,7 @@ public class UserManagementController {
 
     // Endpoint to disable a user account
     @PatchMapping("/{id}/disable")
-    @PreAuthorize("hasAnyRole('ADMIN','HR')")
+    @PreAuthorize("hasAnyRole('CEO','HR')")
     @LoggableAction(value = "Disable user account", action = AuditAction.USER_DISABLED, entityType = "USER")
     public ResponseEntity<ApiResponse<Void>> disableUser(@PathVariable UUID id) {
 
@@ -93,7 +93,7 @@ public class UserManagementController {
 
     // Endpoint to enable a user account
     @PatchMapping("/{id}/enable")
-    @PreAuthorize("hasAnyRole('ADMIN','HR')")
+    @PreAuthorize("hasAnyRole('CEO','HR')")
     @LoggableAction(value = "Enable user account", action = AuditAction.USER_ENABLED, entityType = "USER")
     public ResponseEntity<ApiResponse<Void>> enableUser(@PathVariable UUID id) {
 
@@ -105,7 +105,7 @@ public class UserManagementController {
     }
 
     @GetMapping("/by-role")
-    @PreAuthorize("hasAnyRole('ADMIN','HR','PROJECT_MANAGER','SALES_MANAGER')")
+    @PreAuthorize("hasAnyRole('CEO','HR','PROJECT_MANAGER')")
     @LoggableAction(value = "Retrieve users by role", action = AuditAction.GET_USERS_BY_ROLE, entityType = "USER")
     public ResponseEntity<ApiResponse<PageResponse<UserResponse>>> getAllUsersByRole(
             @RequestParam RoleName role,

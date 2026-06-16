@@ -21,6 +21,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
@@ -44,6 +45,16 @@ public class SecurityConfig {
     private List<String> allowedOrigins;
 
     @Bean
+    public WebSecurityCustomizer webSecurityCustomizer() {
+        return (web) -> web.ignoring().requestMatchers(
+                "/v3/api-docs/**",
+                "/swagger-ui/**",
+                "/swagger-ui.html",
+                "/webjars/**"
+        );
+    }
+
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
@@ -57,11 +68,6 @@ public class SecurityConfig {
 
                         // Public
                         .requestMatchers(
-                                "/v3/api-docs/**",
-                                "/swagger-ui/**",
-                                "/swagger-ui.html",
-                                "/swagger-ui/index.html",
-                                "/webjars/**",
                                 "/error",
                                 "/actuator/health",
                                 "/actuator/info"
@@ -74,12 +80,12 @@ public class SecurityConfig {
                                 "/api/auth/change-password")
                         .authenticated()
 
-                        .requestMatchers("/actuator/**").hasRole("ADMIN")
+                        .requestMatchers("/actuator/**").hasRole("CEO")
                         
                         // Admin User Management - strict path checks to throw 403 before body parsing
-                        .requestMatchers(HttpMethod.POST, "/api/admin/create-user").hasAnyRole("ADMIN", "HR")
-                        .requestMatchers(HttpMethod.DELETE, "/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/api/admin/designations").hasAnyRole("ADMIN", "HR")
+                        .requestMatchers(HttpMethod.POST, "/api/admin/create-user").hasAnyRole("CEO", "HR")
+                        .requestMatchers(HttpMethod.DELETE, "/api/admin/**").hasRole("CEO")
+                        .requestMatchers(HttpMethod.POST, "/api/admin/designations").hasAnyRole("CEO", "HR")
                         
                         .anyRequest().authenticated()
                 )

@@ -31,12 +31,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
         String path = request.getServletPath();
-        return path.startsWith("/v3/api-docs/") ||
-                path.startsWith("/swagger-ui/") ||
+        return path.startsWith("/v3/api-docs") ||
+                path.startsWith("/swagger-ui") ||
                 path.equals("/swagger-ui.html") ||
-                path.startsWith("/webjars/") ||
+                path.startsWith("/webjars") ||
                 path.equals("/error") ||
-                path.startsWith("/actuator/");
+                path.startsWith("/actuator");
     }
 
     @Override
